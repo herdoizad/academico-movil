@@ -2,9 +2,9 @@ AppNavigator.js;
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { useState } from "react";
-import EstudiantesScreen from "../screens/EstudiantesScreen";
 import FormularioScreen from "../screens/FormularioScreen";
 import LoginScreen from "../screens/LoginScreen";
+import TabNavigator from "./TabNavigator";
 
 const Stack = createNativeStackNavigator();
 
@@ -17,8 +17,8 @@ export default function AppNavigator() {
       >
         {sesion ? (
           <>
-            <Stack.Screen name="Estudiantes" options={{ headerShown: false }}>
-              {(props) => <EstudiantesScreen {...props} salir={() => setSesion(false)} />}
+            <Stack.Screen name="Principal" options={{ headerShown: false }}>
+              {(props) => <TabNavigator {...props} salir={() => setSesion(false)} />}
             </Stack.Screen>
             <Stack.Screen
               name="Formulario"

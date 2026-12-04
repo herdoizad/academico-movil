@@ -298,14 +298,13 @@ export default StyleSheet.create({
   },
 
   botonFlotante: {
-    flexDirection: "row",
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+
     alignItems: "center",
     justifyContent: "center",
     backgroundColor: "#2563EB",
-    paddingHorizontal: 22,
-    minHeight: 56,
-    borderRadius: 28,
-    gap: 8,
 
     shadowColor: "#2563EB",
     shadowOffset: {

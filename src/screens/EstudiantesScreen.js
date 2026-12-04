@@ -2,13 +2,15 @@ import { useState } from "react";
 import { FlatList, StatusBar, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 import { Ionicons } from "@expo/vector-icons";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 
 import ModalMensaje from "../components/ModalMensaje";
 import { useEstudiantes } from "../context/EstudiantesContext";
 import s from "../styles/EstudiantesStyles";
 
 export default function EstudiantesScreen({ navigation, salir }) {
+  const insets = useSafeAreaInsets();
+
   const { estudiantes, eliminar } = useEstudiantes();
 
   const [busqueda, setBusqueda] = useState("");
@@ -138,7 +140,16 @@ export default function EstudiantesScreen({ navigation, salir }) {
   }
 
   return (
-    <SafeAreaView style={s.pantalla} edges={["top", "left", "right"]}>
+    <View
+      style={[
+        s.pantalla,
+        {
+          paddingTop: insets.top,
+          paddingLeft: insets.left,
+          paddingRight: insets.right,
+        },
+      ]}
+    >
       <StatusBar barStyle="light-content" backgroundColor="#2563EB" />
 
       {/* Encabezado personalizado */}
@@ -242,8 +253,6 @@ export default function EstudiantesScreen({ navigation, salir }) {
             onPress={() => navigation.navigate("Formulario")}
           >
             <Ionicons name="add-outline" size={28} color="#FFFFFF" />
-
-            <Text style={s.textoFlotante}>Nuevo</Text>
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -251,6 +260,6 @@ export default function EstudiantesScreen({ navigation, salir }) {
       {/* Ventana modal */}
 
       <ModalMensaje mensaje={mensaje} onClose={() => setMensaje(null)} />
-    </SafeAreaView>
+    </View>
   );
 }
